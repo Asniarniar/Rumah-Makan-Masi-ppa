@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumah Makan Masip'pa - Kuliner Khas Sulawesi Selatan</title>
+    <style>
+        :root {
+            --navy: #001f3f;
+            --blue: #0074D9;
+            --light-blue: #7FDBFF;
+            --green: #2ECC40;
+            --white: #FFFFFF;
+            --gray: #DDDDDD;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--white), var(--light-blue));
+            color: var(--navy);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--navy), var(--blue));
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: var(--navy);
+            padding: 0.5rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--blue);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 400px;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: var(--white);
+            padding: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 3rem;
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--blue);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 1rem;
+        }
+
+        .menu-content h3 {
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-content p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--blue);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .add-to-cart {
+            background-color: var(--green);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            background-color: #25a035;
+        }
+
+        /* Authentication Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #0063b8;
+        }
+
+        .btn-secondary {
+            background-color: var(--gray);
+            color: var(--navy);
+        }
+
+        .btn-secondary:hover {
+            background-color: #ccc;
+        }
+
+        .switch-form {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--navy);
+        }
+
+        .switch-form a {
+            color: var(--blue);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+
+        /* Cart Summary */
+        .cart-summary {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            max-width: 350px;
+            background-color: var(--white);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 500;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .cart-summary.visible {
+            transform: translateY(0);
+        }
+
+        .cart-header {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .cart-items {
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-item-actions button {
+            background-color: var(--gray);
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            margin: 0 0.5rem;
+        }
+
+        .cart-total {
+            padding: 1rem;
+            background-color: #f9f9f9;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--green);
+            color: var(--white);
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background-color: #25a035;
+        }
+
+        /* Payment Section */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .payment-method {
+            border: 1px solid var(--gray);
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: var(--blue);
+            background-color: #f0f8ff;
+        }
+
+        .payment-method.selected {
+            border-color: var(--green);
+            background-color: #f0fff0;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .review {
+            border: 1px solid var(--gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--gray);
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        .review-name {
+            font-weight: bold;
+        }
+
+        .review-date {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .review-rating {
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--navy), var(--blue));
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-info h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-info p {
+            margin-bottom: 0.5rem;
+        }
+
+        .copyright {
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--green);
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            transform: translateX(200%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .hero {
+                height: 300px;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                margin: 0.25rem;
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .cart-summary {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: 250px;
+            }
+
+            .hero-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Rumah Makan Masip'pa</div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Beranda</a>
+        <a href="#menu">Menu</a>
+        <a href="#specials">Spesial</a>
+        <a href="#reviews">Ulasan</a>
+        <a href="#payment">Pembayaran</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <img src="restoran.jpeg" alt="Rumah Makan Masip'pa">
+            <div class="hero-text">
+                <h1>Selamat Datang di Rumah Makan Masip'pa</h1>
+                <p>Menghadirkan cita rasa autentik kuliner Sulawesi Selatan dengan bahan-bahan pilihan</p>
+                <p>Jl. Penghibur No.123 Makassar | Telepon: (0411) 1234567</p>
+                <p>Jam Buka: Setiap Hari 09.00 - 22.00</p>
+            </div>
+        </section>
+
+        <!-- Main Menu Section -->
+        <section id="menu">
+            <h2>Makanan Utama</h2>
+            <div class="menu-grid">
+                <!-- Coto Makassar -->
+                <div class="menu-item">
+                    <img src="coto.jpeg" alt="Coto Makassar">
+                    <div class="menu-content">
+                        <h3>Coto Makassar</h3>
+                        <p>Sup daging sapi khas Makassar dengan bumbu kacang yang kaya rempah.</p>
+                        <span class="price">Rp 25.000</span>
+                        <button class="add-to-cart" data-name="Coto Makassar" data-price="25000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Ayam Palekko -->
+                <div class="menu-item">
+                    <img src="ayam palekko.jpeg" alt="Ayam Palekko">
+                    <div class="menu-content">
+                        <h3>Ayam Palekko</h3>
+                        <p>Ayam kampung dimasak dengan bumbu kuning khas Bugis, disajikan dengan kuah gurih.</p>
+                        <span class="price">Rp 30.000</span>
+                        <button class="add-to-cart" data-name="Ayam Palekko" data-price="30000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Sop Saudara -->
+                <div class="menu-item">
+                    <img src="sop saudara.jpeg" alt="Sop Saudara">
+                    <div class="menu-content">
+                        <h3>Sop Saudara</h3>
+                        <p>Sop daging sapi khas Pinrang dengan kuah bening dan aroma rempah yang khas.</p>
+                        <span class="price">Rp 22.000</span>
+                        <button class="add-to-cart" data-name="Sop Saudara" data-price="22000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Ikan Pallumara -->
+                <div class="menu-item">
+                    <img src="ikan pallumara.jpeg" alt="Ikan Pallumara">
+                    <div class="menu-content">
+                        <h3>Ikan Pallumara</h3>
+                        <p>Ikan dimasak dengan bumbu asam khas Makassar, segar dan menggugah selera.</p>
+                        <span class="price">Rp 35.000</span>
+                        <button class="add-to-cart" data-name="Ikan Pallumara" data-price="35000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Sop Konro -->
+                <div class="menu-item">
+                    <img src="kondro.jpeg" alt="Sop Konro">
+                    <div class="menu-content">
+                        <h3>Sop Konro</h3>
+                        <p>Sop iga sapi khas Makassar dengan kuah hitam dari kluwek yang gurih.</p>
+                        <span class="price">Rp 28.000</span>
+                        <button class="add-to-cart" data-name="Sop Konro" data-price="28000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Kapurung -->
+                <div class="menu-item">
+                    <img src="kappurung.jpeg" alt="Kapurung">
+                    <div class="menu-content">
+                        <h3>Kapurung</h3>
+                        <p>Makanan khas Luwu berupa sagu yang diolah dengan sayuran dan ikan.</p>
+                        <span class="price">Rp 18.000</span>
+                        <button class="add-to-cart" data-name="Kapurung" data-price="18000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Ayam Likku -->
+                <div class="menu-item">
+                    <img src="ayam likku.jpeg" alt="Ayam Likku">
+                    <div class="menu-content">
+                        <h3>Ayam Likku</h3>
+                        <p>Ayam dimasak dengan bumbu likku (asam) khas Bugis, rasanya segar dan nikmat.</p>
+                        <span class="price">Rp 32.000</span>
+                        <button class="add-to-cart" data-name="Ayam Likku" data-price="32000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Barobbo -->
+                <div class="menu-item">
+                    <img src="barobbo.jpeg" alt="Barobbo">
+                    <div class="menu-content">
+                        <h3>Barobbo</h3>
+                        <p>Bubur jagung khas Bugis dengan kuah santan dan ikan, makanan pengganti nasi.</p>
+                        <span class="price">Rp 20.000</span>
+                        <button class="add-to-cart" data-name="Barobbo" data-price="20000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Menu Section -->
+        <section id="specials">
+            <h2>Menu Spesial</h2>
+            <div class="menu-grid">
+                <!-- Coto Makassar Spesial -->
+                <div class="menu-item">
+                    <img src="coto spesial.jpeg" alt="Coto Makassar Spesial">
+                    <div class="menu-content">
+                        <h3>Coto Makassar Spesial</h3>
+                        <p>Coto Makassar dengan tambahan jeroan pilihan dan daging lebih banyak.</p>
+                        <span class="price">Rp 35.000</span>
+                        <button class="add-to-cart" data-name="Coto Makassar Spesial" data-price="35000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Pallumara Lengkap -->
+                <div class="menu-item">
+                    <img src="pallumara lengkap.jpeg" alt="Pallumara Lengkap">
+                    <div class="menu-content">
+                        <h3>Pallumara Lengkap</h3>
+                        <p>Ikan pallumara dengan tambahan udang dan cumi, disajikan dengan sambal terasi.</p>
+                        <span class="price">Rp 45.000</span>
+                        <button class="add-to-cart" data-name="Pallumara Lengkap" data-price="45000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Paket Komplit Masi'ppa -->
+                <div class="menu-item">
+                    <img src="komplit.jpeg" alt="Paket Komplit Masi'ppa">
+                    <div class="menu-content">
+                        <h3>Paket Komplit Masi'ppa</h3>
+                        <p>Paket lengkap berisi coto, sop konro, ayam palekko, dan es sarabba untuk 2 orang.</p>
+                        <span class="price">Rp 60.000</span>
+                        <button class="add-to-cart" data-name="Paket Komplit Masi'ppa" data-price="60000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Desserts Section -->
+        <section id="desserts">
+            <h2>Makanan Penutup</h2>
+            <div class="menu-grid">
+                <!-- Pisang Epe -->
+                <div class="menu-item">
+                    <img src="pisang epe.jpeg" alt="Pisang Epe">
+                    <div class="menu-content">
+                        <h3>Pisang Epe</h3>
+                        <p>Pisang kepok dibakar dan dipipihkan, disajikan dengan saus gula merah dan parutan keju.</p>
+                        <span class="price">Rp 12.000</span>
+                        <button class="add-to-cart" data-name="Pisang Epe" data-price="12000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Pisang Ijo -->
+                <div class="menu-item">
+                    <img src="pisang ijo.jpeg" alt="Pisang Ijo">
+                    <div class="menu-content">
+                        <h3>Pisang Ijo</h3>
+                        <p>Pisang dibungkus dengan adonan tepung berwarna hijau, disajikan dengan saus santan.</p>
+                        <span class="price">Rp 15.000</span>
+                        <button class="add-to-cart" data-name="Pisang Ijo" data-price="15000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Bubur Kacang Ijo -->
+                <div class="menu-item">
+                    <img src="bubur.jpeg" alt="Bubur Kacang Ijo">
+                    <div class="menu-content">
+                        <h3>Bubur Kacang Ijo</h3>
+                        <p>Bubur kacang hijau dengan santan dan gula merah, hangat dan menyehatkan.</p>
+                        <span class="price">Rp 10.000</span>
+                        <button class="add-to-cart" data-name="Bubur Kacang Ijo" data-price="10000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Kue Onde-Onde -->
+                <div class="menu-item">
+                    <img src="onde onde.jpeg" alt="Kue Onde-Onde">
+                    <div class="menu-content">
+                        <h3>Kue Onde-Onde</h3>
+                        <p>Kue tradisional berisi kacang hijau, dibalut wijen dan digoreng hingga renyah.</p>
+                        <span class="price">Rp 8.000</span>
+                        <button class="add-to-cart" data-name="Kue Onde-Onde" data-price="8000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drinks Section -->
+        <section id="drinks">
+            <h2>Minuman</h2>
+            <div class="menu-grid">
+                <!-- Air Mineral -->
+                <div class="menu-item">
+                    <img src="air mineral.jpeg" alt="Air Mineral">
+                    <div class="menu-content">
+                        <h3>Air Mineral</h3>
+                        <p>Air mineral kemasan botol 600ml, segar dan menyehatkan.</p>
+                        <span class="price">Rp 5.000</span>
+                        <button class="add-to-cart" data-name="Air Mineral" data-price="5000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Es Teh -->
+                <div class="menu-item">
+                    <img src="es teh.jpeg" alt="Es Teh">
+                    <div class="menu-content">
+                        <h3>Es Teh</h3>
+                        <p>Teh manis dingin dengan lemon, menyegarkan di siang hari.</p>
+                        <span class="price">Rp 8.000</span>
+                        <button class="add-to-cart" data-name="Es Teh" data-price="8000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Sarabba -->
+                <div class="menu-item">
+                    <img src="sarabbah.jpeg" alt="Sarabba">
+                    <div class="menu-content">
+                        <h3>Sarabba</h3>
+                        <p>Minuman tradisional khas Makassar dari jahe, gula merah, dan rempah-rempah.</p>
+                        <span class="price">Rp 10.000</span>
+                        <button class="add-to-cart" data-name="Sarabba" data-price="10000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+
+                <!-- Kopi Toraja -->
+                <div class="menu-item">
+                    <img src="kopi toraja.jpeg" alt="Kopi Toraja">
+                    <div class="menu-content">
+                        <h3>Kopi Toraja</h3>
+                        <p>Kopi arabika khas Toraja, disajikan panas dengan aroma yang khas.</p>
+                        <span class="price">Rp 18.000</span>
+                        <button class="add-to-cart" data-name="Kopi Toraja" data-price="18000">Tambahkan ke Pesanan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment Methods Section -->
+        <section id="payment">
+            <h2>Metode Pembayaran</h2>
+            <div class="payment-methods">
+                <div class="payment-method" data-method="gofood">
+                    <h3>Gofood</h3>
+                    <p>Pesan melalui Gofood dan bayar dengan metode pembayaran Gojek</p>
+                </div>
+                <div class="payment-method" data-method="shopeefood">
+                    <h3>Shopee Food</h3>
+                    <p>Pesan melalui Shopee Food dan bayar dengan metode pembayaran Shopee</p>
+                </div>
+                <div class="payment-method" data-method="grabfood">
+                    <h3>GrabFood</h3>
+                    <p>Pesan melalui GrabFood dan bayar dengan metode pembayaran Grab</p>
+                </div>
+                <div class="payment-method" data-method="cash">
+                    <h3>Tunai</h3>
+                    <p>Bayar langsung tunai saat makanan diantar atau di tempat</p>
+                </div>
+                <div class="payment-method" data-method="qris">
+                    <h3>QRIS</h3>
+                    <p>Bayar dengan scan QR code melalui aplikasi e-wallet atau mobile banking</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews">
+            <h2>Ulasan Pelanggan</h2>
+            <div class="reviews">
+                <div class="review">
+                    <div class="review-header">
+                        <div class="review-avatar">A</div>
+                        <div>
+                            <div class="review-name">Andi Kurniawan</div>
+                            <div class="review-date">12 Juni 2023</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">★★★★★</div>
+                    <p>"Coto Makassarnya autentik banget! Rasanya tetap seperti di Makassar. Pelayanannya juga cepat dan ramah. Direkomendasikan!"</p>
+                </div>
+                <div class="review">
+                    <div class="review-header">
+                        <div class="review-avatar">B</div>
+                        <div>
+                            <div class="review-name">Dewi Sartika</div>
+                            <div class="review-date">5 Mei 2023</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">★★★★☆</div>
+                    <p>"Pisang ljo dan Sop Konro favorit saya. Harganya terjangkau untuk kualitas yang diberikan. Hanya saja kadang ramai jadi harus sabar antri."</p>
+                </div>
+                <div class="review">
+                    <div class="review-header">
+                        <div class="review-avatar">D</div>
+                        <div>
+                            <div class="review-name">Sri Wahyuni</div>
+                            <div class="review-date">22 April 2023</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">★★★★★</div>
+                    <p>"Paket Komplit Masi'ppa sangat worth it untuk dicoba. Porsinya besar dan rasanya enak semua."</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-info">
+            <div>
+                <h3>Lokasi</h3>
+                <p>Jl. Penghibur No.123</p>
+                <p>Makassar, Sulawesi Selatan</p>
+            </div>
+            <div>
+                <h3>Jam Buka</h3>
+                <p>Setiap Hari</p>
+                <p>09.00 - 22.00</p>
+            </div>
+            <div>
+                <h3>Kontak</h3>
+                <p>Telepon: (0411) 1234567</p>
+                <p>Email: info@masiparesto.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Rumah Makan Masip'pa. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="closeLogin">Tutup</button>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+            <div class="switch-form">
+                Belum punya akun? <a id="showRegister">Daftar disini</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <h2>Daftar Akun</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Nama Lengkap</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirm">Konfirmasi Password</label>
+                    <input type="password" id="registerConfirm" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="closeRegister">Tutup</button>
+                    <button type="submit" class="btn btn-primary">Daftar</button>
+                </div>
+            </form>
+            <div class="switch-form">
+                Sudah punya akun? <a id="showLogin">Login disini</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Notification -->
+    <div id="welcomeNotification" class="notification">
+        Selamat datang, <span id="welcomeName"></span>!
+    </div>
+
+    <!-- Added to Cart Notification -->
+    <div id="cartNotification" class="notification">
+        Item telah ditambahkan ke pesanan!
+    </div>
+
+    <!-- Order Complete Notification -->
+    <div id="orderNotification" class="notification">
+        Terima kasih telah memesan! Pesanan Anda sedang diproses.
+    </div>
+
+    <!-- Cart Summary -->
+    <div class="cart-summary" id="cartSummary">
+        <div class="cart-header" id="toggleCart">
+            <span>Ringkasan Pesanan (<span id="cartCount">0</span>)</span>
+            <span>Rp <span id="cartTotal">0</span></span>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-total">
+            Total: Rp <span id="cartFinalTotal">0</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">Pesan Sekarang</button>
+    </div>
+
+    <script>
+        // User Authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show register modal when page loads
+            document.getElementById('registerModal').style.display = 'flex';
+            
+            // Modal toggle functions
+            document.getElementById('showRegister').addEventListener('click', function() {
+                document.getElementById('loginModal').style.display = 'none';
+                document.getElementById('registerModal').style.display = 'flex';
+            });
+            
+            document.getElementById('showLogin').addEventListener('click', function() {
+                document.getElementById('registerModal').style.display = 'none';
+                document.getElementById('loginModal').style.display = 'flex';
+            });
+            
+            document.getElementById('closeLogin').addEventListener('click', function() {
+                document.getElementById('loginModal').style.display = 'none';
+            });
+            
+            document.getElementById('closeRegister').addEventListener('click', function() {
+                document.getElementById('registerModal').style.display = 'none';
+            });
+            
+            // Register form submission
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                const confirm = document.getElementById('registerConfirm').value;
+                
+                if (password !== confirm) {
+                    alert('Password dan konfirmasi password tidak sama!');
+                    return;
+                }
+                
+                // In a real app, you would send this to a server
+                localStorage.setItem('userName', name);
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userPassword', password);
+                
+                document.getElementById('registerModal').style.display = 'none';
+                showWelcomeNotification(name);
+            });
+            
+            // Login form submission
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                // In a real app, you would verify with server
+                const storedEmail = localStorage.getItem('userEmail');
+                const storedPassword = localStorage.getItem('userPassword');
+                const storedName = localStorage.getItem('userName');
+                
+                if (email === storedEmail && password === storedPassword) {
+                    document.getElementById('loginModal').style.display = 'none';
+                    showWelcomeNotification(storedName);
+                } else {
+                    alert('Email atau password salah!');
+                }
+            });
+            
+            // Show welcome notification
+            function showWelcomeNotification(name) {
+                document.getElementById('welcomeName').textContent = name;
+                const notification = document.getElementById('welcomeNotification');
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Shopping Cart Functionality
+            let cart = [];
+            
+            // Add to cart buttons
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const name = this.getAttribute('data-name');
+                    const price = parseInt(this.getAttribute('data-price'));
+                    
+                    addToCart(name, price);
+                    
+                    // Show notification
+                    const notification = document.getElementById('cartNotification');
+                    notification.classList.add('show');
+                    
+                    setTimeout(() => {
+                        notification.classList.remove('show');
+                    }, 2000);
+                });
+            });
+            
+            // Add item to cart
+            function addToCart(name, price) {
+                // Check if item already in cart
+                const existingItem = cart.find(item => item.name === name);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        name: name,
+                        price: price,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+            }
+            
+            // Update cart display
+            function updateCart() {
+                const cartItemsElement = document.getElementById('cartItems');
+                const cartCountElement = document.getElementById('cartCount');
+                const cartTotalElement = document.getElementById('cartTotal');
+                const cartFinalTotalElement = document.getElementById('cartFinalTotal');
+                
+                // Clear current items
+                cartItemsElement.innerHTML = '';
+                
+                // Add each item to cart display
+                let total = 0;
+                let itemCount = 0;
+                
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    itemCount += item.quantity;
+                    
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'cart-item';
+                    itemElement.innerHTML = `
+                        <div class="cart-item-info">
+                            <div>${item.name}</div>
+                            <div>Rp ${item.price.toLocaleString()} x ${item.quantity}</div>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button class="decrease" data-index="${index}">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="increase" data-index="${index}">+</button>
+                            <button class="remove" data-index="${index}">×</button>
+                        </div>
+                    `;
+                    
+                    cartItemsElement.appendChild(itemElement);
+                });
+                
+                // Update totals
+                cartCountElement.textContent = itemCount;
+                cartTotalElement.textContent = total.toLocaleString();
+                cartFinalTotalElement.textContent = total.toLocaleString();
+                
+                // Show cart if not empty
+                if (cart.length > 0) {
+                    document.getElementById('cartSummary').classList.add('visible');
+                } else {
+                    document.getElementById('cartSummary').classList.remove('visible');
+                }
+            }
+            
+            // Cart item actions
+            document.getElementById('cartItems').addEventListener('click', function(e) {
+                if (e.target.classList.contains('decrease')) {
+                    const index = e.target.getAttribute('data-index');
+                    if (cart[index].quantity > 1) {
+                        cart[index].quantity -= 1;
+                    } else {
+                        cart.splice(index, 1);
+                    }
+                    updateCart();
+                } else if (e.target.classList.contains('increase')) {
+                    const index = e.target.getAttribute('data-index');
+                    cart[index].quantity += 1;
+                    updateCart();
+                } else if (e.target.classList.contains('remove')) {
+                    const index = e.target.getAttribute('data-index');
+                    cart.splice(index, 1);
+                    updateCart();
+                }
+            });
+            
+            // Toggle cart visibility
+            document.getElementById('toggleCart').addEventListener('click', function() {
+                const cartSummary = document.getElementById('cartSummary');
+                if (cartSummary.classList.contains('visible')) {
+                    cartSummary.classList.remove('visible');
+                } else {
+                    cartSummary.classList.add('visible');
+                }
+            });
+            
+            // Payment method selection
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    paymentMethods.forEach(m => m.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Checkout button
+            document.getElementById('checkoutBtn').addEventListener('click', function() {
+                if (cart.length === 0) {
+                    alert('Keranjang belanja Anda kosong!');
+                    return;
+                }
+                
+                const selectedMethod = document.querySelector('.payment-method.selected');
+                if (!selectedMethod) {
+                    alert('Silakan pilih metode pembayaran terlebih dahulu!');
+                    return;
+                }
+                
+                // In a real app, you would process the order here
+                const notification = document.getElementById('orderNotification');
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+                
+                // Clear cart
+                cart = [];
+                updateCart();
+            });
+            
+            // Smooth scrolling for navigation
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
